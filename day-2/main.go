@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"slices"
 	"strings"
 )
 
@@ -43,6 +44,19 @@ func distance(instructions []byte) int {
 	return dist
 }
 
+func distanceReordered(instructions []byte) (int, []byte) {
+	slices.SortFunc(instructions, func(a, b byte) int {
+		wA, _ := nextWaypoint(0, a)
+		wB, _ := nextWaypoint(0, b)
+		if wA < wB {
+			return -1
+		}
+		return 1
+	})
+	slices.Reverse(instructions)
+	return distance(instructions), instructions
+}
+
 func main() {
 	file := "input/in.txt"
 	f, err := os.Open(file)
@@ -54,6 +68,6 @@ func main() {
 	b, err := io.ReadAll(f)
 	check(err)
 
-	d := distance(b)
+	d, _ := distanceReordered(b)
 	fmt.Println(d)
 }

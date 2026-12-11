@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"reflect"
 	"testing"
 )
 
@@ -48,6 +49,47 @@ func Test_nextWaypoint(t *testing.T) {
 				t.Errorf("nextWaypoint() error %v, want %v", err, tt.err)
 			} else if err == nil && got != tt.want {
 				t.Errorf("nextWaypoint() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
+func Test_distanceReordered(t *testing.T) {
+	tests := []struct {
+		instructions []byte
+		dist         int
+		reorder      []byte
+	}{
+		{
+			[]byte("rybryb"),
+			32,
+			[]byte("rrbbyy"),
+		},
+		{
+			[]byte("vrvbvg"),
+			33,
+			[]byte("rvvvbg"),
+		},
+		{
+			[]byte("groovyyoyo"),
+			55,
+			nil,
+		},
+		{
+			[]byte("roygbvroygbvroygbv"),
+			103,
+			nil,
+		},
+	}
+	for _, tt := range tests {
+		testname := fmt.Sprintf("%s", tt.instructions)
+		t.Run(testname, func(t *testing.T) {
+			dist, reorder := distanceReordered(tt.instructions)
+			if dist != tt.dist {
+				t.Errorf("distanceReordered() dist = %v, want %v", dist, tt.dist)
+			}
+			if tt.reorder != nil && !reflect.DeepEqual(reorder, tt.reorder) {
+				t.Errorf("distanceReordered() reorder = %v, want %v", string(reorder), string(tt.reorder))
 			}
 		})
 	}
