@@ -1,0 +1,16 @@
+day-2/main.go
+  h_0aeb61ed714320 8,47-59,71
+day-2/main_test.go
+  h_0aeb61ed714320 6,56-96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0819044d426bb8669d9a4489509223ad34e12778",
+  "prompts": {},
+  "humans": {
+    "h_0aeb61ed714320": {
+      "author": "Marcel Koch <marcel.koch@kit.edu>"
+    }
+  }
+}
