@@ -58,7 +58,7 @@ func distanceReordered(instructions []byte) (int, []byte) {
 }
 
 func main() {
-	file := "input/in.txt"
+	file := "day-2/input/in.txt"
 	f, err := os.Open(file)
 	check(err)
 	defer func(f *os.File) {
