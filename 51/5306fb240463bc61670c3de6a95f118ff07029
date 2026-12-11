@@ -1,0 +1,20 @@
+day-2/go.mod
+  h_0aeb61ed714320 1-3
+day-2/input/in.txt
+  h_0aeb61ed714320 1
+day-2/main.go
+  h_0aeb61ed714320 1-59
+day-2/main_test.go
+  h_0aeb61ed714320 1-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "515306fb240463bc61670c3de6a95f118ff07029",
+  "prompts": {},
+  "humans": {
+    "h_0aeb61ed714320": {
+      "author": "Marcel Koch <marcel.koch@kit.edu>"
+    }
+  }
+}
